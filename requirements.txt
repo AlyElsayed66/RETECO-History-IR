@@ -1,12 +1,14 @@
-# Python dependencies for RETECO Sub-task 1A (History)
+# RETECO SemEval-2027 Task 1 – Track 1 – Sub-task 1A (History)
 #
-# The versions below match the package versions recorded in the supplied
-# experiment_config.json where available. Google Colab supplies the
-# PyTorch/CUDA build and several common scientific packages.
+# Versions below are based on the supplied experiment_config.json.
+# Recommended environment: Google Colab with GPU.
 #
-# Recommended: use the notebook's own package-check/install cell in Colab.
-# Do not blindly reinstall PyTorch: keep the CUDA-compatible build supplied
-# by the selected Colab runtime.
+# IMPORTANT:
+# - The notebook installs/checks its core packages automatically.
+# - Do not blindly reinstall or pin torch: its correct wheel depends on
+#   the CUDA version provided by the Colab runtime.
+# - Java 21 is a system dependency for attempting the optional official
+#   RETECO BM25 baseline; it is not installed through pip.
 
 numpy==2.4.6
 pandas==2.2.3
@@ -16,15 +18,15 @@ sentence-transformers==5.7.0
 nltk==3.10.4
 pytrec-eval-terrier==0.5.11
 
-# Used by the notebook for progress display and memory diagnostics.
+# Progress display and memory diagnostics
 tqdm
 psutil
 
-# Optional: required only when attempting the official RETECO BM25 baseline.
-# The official path also requires a compatible Java 21 JDK.
+# Optional official-baseline dependencies.
+# The recorded experiment did NOT execute the official BM25 baseline.
 gensim==4.4.0
 pyserini==2.5.0
 
-# PyTorch is intentionally not pinned here because the correct wheel depends
-# on the Colab runtime's CUDA version. The recorded run used torch 2.14.1+cu130.
-# Use the PyTorch build already installed by Colab.
+# PyTorch is supplied by the Colab runtime. Recorded version:
+# torch==2.14.1+cu130
+# Do not install this exact build unless it matches the runtime's CUDA setup.
